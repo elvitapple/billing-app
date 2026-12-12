@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#100E1A">
+<meta name="theme-color" content="#162A21">
 <meta name="description" content="Church Stall 2026 - Crochet Items Billing App">
 <title>🧶 Crochet Stall — Church 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 /* ========================================================
@@ -20,8 +20,8 @@
 html { font-size: 16px; -webkit-tap-highlight-color: transparent; }
 body {
   font-family: 'Inter', sans-serif;
-  background: #100E1A;
-  color: #F0ECFF;
+  background: var(--bg);
+  color: var(--tx);
   height: 100dvh;
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
@@ -31,29 +31,29 @@ body {
    CSS VARIABLES
    ======================================================== */
 :root {
-  --v: #8B5CF6;        /* violet */
-  --vl: #A78BFA;       /* violet light */
-  --vd: #6D28D9;       /* violet dark */
-  --vbg: rgba(139,92,246,0.12);
-  --a: #F59E0B;        /* amber */
+  --v: #D93A52;        /* violet */
+  --vl: #FF8A9A;       /* violet light */
+  --vd: #A81E36;       /* violet dark */
+  --vbg: rgba(217,58,82,0.18);
+  --a: #F2B84B;        /* amber */
   --al: #FCD34D;       /* amber light */
-  --abg: rgba(245,158,11,0.12);
-  --e: #10B981;        /* emerald */
-  --ebg: rgba(16,185,129,0.12);
+  --abg: rgba(242,184,75,0.15);
+  --e: #5FD08A;        /* emerald */
+  --ebg: rgba(95,208,138,0.15);
   --b: #3B82F6;        /* blue */
   --bbg: rgba(59,130,246,0.12);
-  --r: #F43F5E;        /* rose */
+  --r: #FB7185;        /* rose */
   --rbg: rgba(244,63,94,0.12);
-  --g: #34A853;        /* gpay green */
+  --g: #6EE7A0;        /* gpay green */
   --gbg: rgba(52,168,83,0.12);
-  --bg:  #100E1A;
-  --s1:  #1A1730;      /* surface 1 */
-  --s2:  #221F38;      /* surface 2 */
-  --s3:  #2C2847;      /* surface 3 */
-  --bd:  rgba(255,255,255,0.08); /* border */
-  --tx:  #F0ECFF;      /* text */
-  --tm:  #9B8EC4;      /* text muted */
-  --td:  #5E5478;      /* text dim */
+  --bg:  #162A21;
+  --s1:  #1F382C;      /* surface 1 */
+  --s2:  #284536;      /* surface 2 */
+  --s3:  #335443;      /* surface 3 */
+  --bd:  rgba(255,255,255,0.12); /* border */
+  --tx:  #F4EFE6;      /* text */
+  --tm:  #E2EDE6;      /* text muted */
+  --td:  #BFD3C6;      /* text dim */
   --rr:  16px;         /* border radius */
   --rs:  10px;         /* border radius small */
   --hh:  60px;         /* header height */
@@ -78,7 +78,7 @@ body {
    ======================================================== */
 #app-header {
   height: var(--hh);
-  background: rgba(16,14,26,0.96);
+  background: rgba(22,42,33,0.96);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border-bottom: 1px solid var(--bd);
@@ -103,8 +103,8 @@ body {
   flex-shrink: 0;
 }
 #page-title {
-  font-family: 'Outfit', sans-serif;
-  font-size: 18px;
+  font-family: 'Mountains of Christmas', 'Outfit', cursive;
+  font-size: 25px;
   font-weight: 700;
   color: var(--tx);
   flex: 1;
@@ -112,6 +112,15 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+#sync-chip {
+  display: flex; align-items: center; gap: 6px; flex-shrink: 0; cursor: pointer;
+  font-size: 11px; font-weight: 700; color: var(--tx);
+  padding: 5px 9px; border-radius: 14px; background: var(--s1); border: 1px solid var(--bd);
+}
+#sync-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--td); display: block; }
+#sync-chip.live i { background: #5FD08A; box-shadow: 0 0 7px #5FD08A; }
+#sync-chip.sync i { background: #F2B84B; animation: twinkle 1s ease-in-out infinite; }
+#sync-chip.offline i, #sync-chip.error i { background: #FB7185; }
 #header-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
 .hbtn {
   width: 36px; height: 36px;
@@ -155,7 +164,7 @@ body {
    ======================================================== */
 #bottom-nav {
   height: var(--nh);
-  background: rgba(16,14,26,0.96);
+  background: rgba(22,42,33,0.96);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border-top: 1px solid var(--bd);
@@ -182,7 +191,7 @@ body {
 .nb svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.8; transition: all var(--tr); }
 .nb span { font-size: 10px; font-weight: 500; letter-spacing: 0.03em; transition: color var(--tr); }
 .nb.active { color: var(--vl); background: var(--vbg); }
-.nb:not(.active):active { background: rgba(255,255,255,0.04); }
+.nb:not(.active):active { background: rgba(255,255,255,0.08); }
 /* cart count badge on billing nav */
 .nb .nbadge {
   position: absolute; top: 6px; right: 8px;
@@ -218,15 +227,15 @@ body {
    DASHBOARD — WELCOME BANNER
    ======================================================== */
 .welcome-banner {
-  background: linear-gradient(135deg, #2D1B69 0%, #553C9A 50%, #3B1F8A 100%);
+  background: linear-gradient(135deg, #7F1D2D 0%, #A32338 50%, #6E1626 100%);
   border-radius: var(--rr);
   padding: 20px;
   margin-bottom: 14px;
   position: relative; overflow: hidden;
-  border: 1px solid rgba(167,139,250,0.2);
+  border: 1px solid rgba(255,255,255,0.28);
 }
 .welcome-banner::after {
-  content: '🧶';
+  content: '❄️';
   position: absolute; right: 16px; top: 50%;
   transform: translateY(-50%);
   font-size: 56px; opacity: 0.25;
@@ -234,18 +243,19 @@ body {
 }
 @keyframes float { 0%,100%{transform:translateY(-50%)} 50%{transform:translateY(calc(-50% - 6px))} }
 .welcome-banner h2 {
-  font-family: 'Outfit', sans-serif;
-  font-size: 20px; font-weight: 800;
+  color: #fff;
+  font-family: 'Mountains of Christmas', 'Outfit', cursive;
+  font-size: 28px; font-weight: 800;
   margin-bottom: 4px;
   text-shadow: 0 2px 10px rgba(0,0,0,0.3);
 }
-.welcome-banner p { font-size: 13px; color: rgba(255,255,255,0.65); }
+.welcome-banner p { font-size: 13px; color: rgba(255,255,255,0.92); }
 
 /* ========================================================
    DASHBOARD — PROFIT CARD
    ======================================================== */
 .profit-card {
-  background: linear-gradient(135deg, #064E3B 0%, #065F46 60%, #047857 100%);
+  background: linear-gradient(135deg, #14532D 0%, #166534 60%, #1E7A45 100%);
   border: 1px solid rgba(16,185,129,0.25);
   border-radius: var(--rr);
   padding: 20px;
@@ -260,18 +270,18 @@ body {
 .profit-label {
   font-size: 10px; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase;
-  color: rgba(110,231,183,0.7); margin-bottom: 6px;
+  color: rgba(255,255,255,0.88); margin-bottom: 6px;
 }
 .profit-value {
   font-family: 'Outfit', sans-serif;
   font-size: 38px; font-weight: 800;
-  color: #6EE7B7; line-height: 1;
+  color: #fff; line-height: 1;
   margin-bottom: 4px;
 }
-.profit-subtext { font-size: 12px; color: rgba(255,255,255,0.45); margin-bottom: 14px; }
+.profit-subtext { font-size: 12px; color: rgba(255,255,255,0.88); margin-bottom: 14px; }
 .profit-breakdown { display: flex; gap: 16px; flex-wrap: wrap; }
-.pb-item strong { display: block; font-size: 15px; font-weight: 700; color: rgba(255,255,255,0.85); }
-.pb-item { font-size: 11px; color: rgba(255,255,255,0.45); }
+.pb-item strong { display: block; font-size: 15px; font-weight: 700; color: #fff; }
+.pb-item { font-size: 11px; color: rgba(255,255,255,0.85); }
 
 /* ========================================================
    STATS GRID
@@ -282,11 +292,11 @@ body {
   border: 1px solid var(--bd);
   position: relative; overflow: hidden;
 }
-.sc.cv { background: linear-gradient(135deg, #2E1065, #4C1D95); border-color: rgba(139,92,246,0.3); }
-.sc.ca { background: linear-gradient(135deg, #451A03, #78350F); border-color: rgba(245,158,11,0.3); }
-.sc.ce { background: linear-gradient(135deg, #022C22, #064E3B); border-color: rgba(16,185,129,0.3); }
-.sc.cr { background: linear-gradient(135deg, #4C0519, #881337); border-color: rgba(244,63,94,0.3); }
-.sc-label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 6px; }
+.sc.cv { background: linear-gradient(135deg, #1E3A5F, #2B5280); border-color: rgba(192,40,63,0.3); }
+.sc.ca { background: linear-gradient(135deg, #5A3D0B, #7C5410); border-color: rgba(245,158,11,0.3); }
+.sc.ce { background: linear-gradient(135deg, #14532D, #1B6B3C); border-color: rgba(16,185,129,0.3); }
+.sc.cr { background: linear-gradient(135deg, #6B1226, #8E1A36); border-color: rgba(244,63,94,0.3); }
+.sc-label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.9); margin-bottom: 6px; }
 .sc-value { font-family: 'Outfit', sans-serif; font-size: 26px; font-weight: 800; color: #fff; line-height: 1; }
 .sc-icon { position: absolute; top: 12px; right: 12px; font-size: 22px; opacity: 0.5; }
 
@@ -323,7 +333,7 @@ body {
   margin-bottom: 8px; cursor: pointer;
   transition: border-color var(--tr);
 }
-.rbill:hover { border-color: rgba(139,92,246,0.4); }
+.rbill:hover { border-color: rgba(192,40,63,0.4); }
 .rbill-info { flex: 1; min-width: 0; }
 .rbill-time { font-size: 11px; color: var(--td); margin-bottom: 2px; }
 .rbill-items { font-size: 13px; color: var(--tm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -348,7 +358,7 @@ body {
   font-family: 'Inter', sans-serif; font-size: 14px;
   outline: none; transition: border-color var(--tr);
 }
-.sinput:focus { border-color: var(--v); box-shadow: 0 0 0 3px rgba(139,92,246,0.15); }
+.sinput:focus { border-color: var(--v); box-shadow: 0 0 0 3px rgba(192,40,63,0.15); }
 .sinput::placeholder { color: var(--td); }
 .scan-btn {
   width: 44px; height: 44px; flex-shrink: 0;
@@ -373,7 +383,7 @@ body {
   cursor: pointer; transition: all var(--tr);
 }
 .chip.on { background: var(--vbg); border-color: var(--v); color: var(--vl); }
-.chip:not(.on):active { background: rgba(255,255,255,0.05); }
+.chip:not(.on):active { background: rgba(255,255,255,0.08); }
 
 /* ========================================================
    PRODUCT CARDS (billing)
@@ -386,13 +396,13 @@ body {
   position: relative; overflow: hidden; user-select: none;
 }
 .pcard:active { transform: scale(0.96); }
-.pcard:hover { border-color: rgba(139,92,246,0.4); background: var(--s2); }
+.pcard:hover { border-color: rgba(192,40,63,0.4); background: var(--s2); }
 .pcard.oos { opacity: 0.35; pointer-events: none; }
 .pcard-type { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--vl); margin-bottom: 5px; }
 .pcard-name { font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 700; color: var(--tx); margin-bottom: 10px; line-height: 1.25; }
 .pcard-foot { display: flex; align-items: center; justify-content: space-between; }
 .pcard-price { font-family: 'Outfit', sans-serif; font-size: 17px; font-weight: 800; color: var(--a); }
-.pcard-stk { font-size: 10px; padding: 2px 7px; border-radius: 10px; background: rgba(255,255,255,0.06); color: var(--td); }
+.pcard-stk { font-size: 10px; padding: 2px 7px; border-radius: 10px; background: rgba(255,255,255,0.10); color: var(--td); }
 .pcard-stk.low { color: var(--a); background: var(--abg); }
 .pcard-stk.oos2 { color: var(--r); background: var(--rbg); }
 .pcard-badge {
@@ -415,13 +425,13 @@ body {
   padding: 12px 18px; border-radius: 24px;
   background: linear-gradient(135deg, var(--vd), var(--v));
   color: white; border: none; cursor: pointer;
-  box-shadow: 0 4px 24px rgba(109,40,217,0.5);
+  box-shadow: 0 4px 24px rgba(142,27,46,0.5);
   font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 15px;
   z-index: 90; transition: all var(--tr);
   transform: translateY(80px) scale(0.8); opacity: 0; pointer-events: none;
 }
 #cart-fab.show { transform: translateY(0) scale(1); opacity: 1; pointer-events: all; }
-#cart-fab:hover { transform: translateY(-2px) scale(1); box-shadow: 0 8px 28px rgba(109,40,217,0.6); }
+#cart-fab:hover { transform: translateY(-2px) scale(1); box-shadow: 0 8px 28px rgba(142,27,46,0.6); }
 #cart-fab svg { width: 17px; height: 17px; stroke: white; fill: none; stroke-width: 2.2; }
 .cfab-cnt {
   background: var(--al); color: #000;
@@ -439,13 +449,13 @@ body {
   width: 52px; height: 52px; border-radius: 50%;
   background: linear-gradient(135deg, var(--vd), var(--v));
   color: white; border: none; cursor: pointer;
-  box-shadow: 0 4px 20px rgba(109,40,217,0.5);
+  box-shadow: 0 4px 20px rgba(142,27,46,0.5);
   display: flex; align-items: center; justify-content: center;
   z-index: 90; transition: all var(--tr);
   transform: scale(0); opacity: 0; pointer-events: none;
 }
 #inv-fab.show { transform: scale(1); opacity: 1; pointer-events: all; }
-#inv-fab:hover { transform: scale(1.08); box-shadow: 0 6px 24px rgba(109,40,217,0.6); }
+#inv-fab:hover { transform: scale(1.08); box-shadow: 0 6px 24px rgba(142,27,46,0.6); }
 #inv-fab svg { width: 24px; height: 24px; stroke: white; fill: none; stroke-width: 2.5; }
 
 /* ========================================================
@@ -458,7 +468,7 @@ body {
   display: flex; align-items: center; gap: 10px;
   transition: border-color var(--tr);
 }
-.iitem:hover { border-color: rgba(139,92,246,0.3); }
+.iitem:hover { border-color: rgba(192,40,63,0.3); }
 .iinfo { flex: 1; min-width: 0; }
 .iname { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 15px; color: var(--tx); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px; }
 .imeta { font-size: 11px; color: var(--td); }
@@ -482,11 +492,11 @@ body {
   font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600;
   cursor: pointer; transition: all var(--tr); border: none; white-space: nowrap;
 }
-.bp { background: linear-gradient(135deg, var(--vd), var(--v)); color: white; box-shadow: 0 4px 14px rgba(109,40,217,0.4); }
-.bp:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(109,40,217,0.5); }
-.be { background: linear-gradient(135deg, #059669, var(--e)); color: white; box-shadow: 0 4px 14px rgba(16,185,129,0.3); }
-.ba { background: linear-gradient(135deg, #D97706, var(--a)); color: white; box-shadow: 0 4px 14px rgba(245,158,11,0.35); }
-.br { background: linear-gradient(135deg, #BE123C, var(--r)); color: white; }
+.bp { background: linear-gradient(135deg, var(--vd), var(--v)); color: white; box-shadow: 0 4px 14px rgba(142,27,46,0.4); }
+.bp:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(142,27,46,0.5); }
+.be { background: linear-gradient(135deg, #15803D, #2E9E5B); color: white; box-shadow: 0 4px 14px rgba(16,185,129,0.3); }
+.ba { background: linear-gradient(135deg, #B45309, #D4922A); color: white; box-shadow: 0 4px 14px rgba(245,158,11,0.35); }
+.br { background: linear-gradient(135deg, #9F1239, #C8284A); color: white; }
 .bg2 { background: transparent; color: var(--tm); border: 1px solid var(--bd); }
 .bg2:hover { background: var(--s2); }
 .btn-sm { padding: 7px 13px; font-size: 12px; border-radius: 7px; }
@@ -506,7 +516,7 @@ body {
   outline: none; transition: border-color var(--tr);
   -webkit-appearance: none;
 }
-.fi:focus, .fsel:focus { border-color: var(--v); box-shadow: 0 0 0 3px rgba(139,92,246,0.15); }
+.fi:focus, .fsel:focus { border-color: var(--v); box-shadow: 0 0 0 3px rgba(192,40,63,0.15); }
 .fi::placeholder { color: var(--td); }
 .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .fhint { font-size: 11px; color: var(--td); margin-top: 5px; }
@@ -525,7 +535,7 @@ body {
   display: flex; align-items: center; gap: 10px;
   cursor: pointer; user-select: none;
 }
-.bcard-hdr:hover { background: rgba(255,255,255,0.025); }
+.bcard-hdr:hover { background: rgba(255,255,255,0.05); }
 .bnum {
   width: 36px; height: 36px; border-radius: 10px;
   background: var(--vbg); color: var(--vl);
@@ -546,7 +556,7 @@ body {
 .bdi {
   display: flex; justify-content: space-between; align-items: center;
   padding: 5px 0; font-size: 12px; color: var(--tm);
-  border-bottom: 1px solid rgba(255,255,255,0.04);
+  border-bottom: 1px solid var(--bd);
 }
 .bdi:last-of-type { border-bottom: none; }
 .bdi-nm { flex: 1; }
@@ -712,7 +722,7 @@ body {
   transition: all var(--tr); background: transparent;
   user-select: none;
 }
-.pay-opt:hover { border-color: rgba(139,92,246,0.5); background: var(--vbg); }
+.pay-opt:hover { border-color: rgba(192,40,63,0.5); background: var(--vbg); }
 .pay-opt.sel-g { border-color: var(--g); background: var(--gbg); }
 .pay-opt.sel-c { border-color: var(--a); background: var(--abg); }
 .pay-icon { font-size: 32px; }
@@ -823,8 +833,8 @@ body {
   text-align: center; white-space: nowrap; pointer-events: all;
   animation: tin 0.3s ease;
 }
-.toast.ts { background: var(--e); }
-.toast.te { background: var(--r); }
+.toast.ts { background: #15803D; }
+.toast.te { background: #BE123C; }
 .toast.ti { background: var(--v); }
 @keyframes tin { from{opacity:0;transform:translateY(-8px) scale(0.95)} to{opacity:1;transform:translateY(0) scale(1)} }
 @keyframes tout { from{opacity:1} to{opacity:0;transform:translateY(-8px) scale(0.95)} }
@@ -853,6 +863,34 @@ body {
 .divider { height: 1px; background: var(--bd); margin: 14px 0; }
 .text-center { text-align: center; }
 .filter-row { display: flex; gap: 8px; margin-bottom: 14px; }
+
+/* ========================================================
+   CHRISTMAS DECOR
+   ======================================================== */
+#bottom-nav::before {
+  content: ''; position: absolute; top: -4px; left: 0; right: 0; height: 4px;
+  background: repeating-linear-gradient(135deg, #D93A52 0 7px, #F4EFE6 7px 14px);
+  pointer-events: none;
+}
+.lights {
+  position: absolute; left: 0; right: 0; bottom: -10px; height: 12px;
+  display: flex; justify-content: space-around; align-items: flex-start;
+  pointer-events: none; z-index: 101;
+}
+.lights::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background: rgba(255,255,255,0.25);
+}
+.bulb {
+  width: 8px; height: 11px; margin-top: 1px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: currentColor; box-shadow: 0 0 8px 2px currentColor;
+  animation: twinkle 1.8s ease-in-out infinite;
+}
+@keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) {
+  .bulb { animation: none; }
+}
 </style>
 </head>
 <body>
@@ -860,9 +898,11 @@ body {
 
   <!-- ======== HEADER ======== -->
   <header id="app-header">
-    <div class="logo-pill">🧶 Stall</div>
+    <div class="logo-pill">🎄 Stall</div>
     <h1 id="page-title">Dashboard</h1>
+    <div id="sync-chip" class="local" onclick="chipTap()"></div>
     <div id="header-actions"></div>
+    <div class="lights" id="lights"></div>
   </header>
 
   <!-- ======== VIEWS ======== -->
@@ -1016,29 +1056,28 @@ body {
 'use strict';
 
 // =====================================================================
-// INITIAL PRODUCT DATA  (from Excel: church stall 2026)
+// INITIAL PRODUCT DATA  (from the Excel sheet: church stall 2026)
 // =====================================================================
 const DEFAULT_PRODUCTS = [
-  {id:'P001',name:'Sunflower',      type:'Keychain',    qty:20, cost:10.60,  price:150},
-  {id:'P002',name:'Daisy',          type:'Keychain',    qty:10, cost:9.60,   price:150},
-  {id:'P003',name:'Evil Eye',       type:'Keychain',    qty:10, cost:0,      price:150},
-  {id:'P004',name:'Heart',          type:'Keychain',    qty:0,  cost:15.40,  price:150},
-  {id:'P005',name:'Teddy Bear',     type:'Keychain',    qty:0,  cost:20,     price:150},
-  {id:'P006',name:'Velvet Bucket Hat', type:'Hat',      qty:3,  cost:150,    price:500},
-  {id:'P007',name:'Bucket Hat (Beanie)', type:'Hat',    qty:1,  cost:120.75, price:500},
-  {id:'P008',name:'Bucket Hat (Cotton)', type:'Hat',    qty:2,  cost:0,      price:500},
-  {id:'P009',name:'Stocking',       type:'Ornament',    qty:0,  cost:6.25,   price:80},
-  {id:'P010',name:'Star',           type:'Ornament',    qty:9,  cost:6.25,   price:80},
-  {id:'P011',name:'Santa Hat',      type:'Ornament',    qty:0,  cost:7,      price:80},
-  {id:'P012',name:'Snowflakes',     type:'Ornament',    qty:20, cost:1.20,   price:50},
-  {id:'P013',name:'Hoops',          type:'Earrings',    qty:20, cost:32.50,  price:150},
-  {id:'P014',name:'Honey Bee Plushie', type:'Plushie',  qty:5,  cost:112.75, price:500},
-  {id:'P015',name:'Octopus',        type:'Plushie',     qty:5,  cost:60,     price:400},
-  {id:'P016',name:'Sling Bag',      type:'Bag',         qty:4,  cost:279.60, price:1500},
-  {id:'P017',name:'Sunflower Bag',  type:'Bag',         qty:0,  cost:31.10,  price:2500},
-  {id:'P018',name:'Windspinner',    type:'Deco',        qty:3,  cost:58.60,  price:300},
-  {id:'P019',name:'Drawstring Pouch', type:'Pouch',     qty:6,  cost:54.60,  price:300},
-  {id:'P020',name:'Scrunchies',     type:'Accessories', qty:2,  cost:51.25,  price:150},
+  {id:'P001',ord:1,name:'Sunflower',             type:'Keychain',    qty:20, cost:10.6, price:150},
+  {id:'P002',ord:2,name:'Daisy',                 type:'Keychain',    qty:10, cost:9.6, price:150},
+  {id:'P003',ord:3,name:'Evil Eye',              type:'Keychain',    qty:10, cost:10.75, price:150},
+  {id:'P004',ord:4,name:'Heart',                 type:'Keychain',    qty:10, cost:15.4, price:150},
+  {id:'P005',ord:5,name:'Velvet Bucket Hat',     type:'Hat',         qty:3, cost:150, price:500},
+  {id:'P006',ord:6,name:'Bucket Hat (Beanie)',   type:'Hat',         qty:1, cost:120.75, price:500},
+  {id:'P007',ord:7,name:'Bucket Hat (Cotton)',   type:'Hat',         qty:2, cost:138.6, price:500},
+  {id:'P008',ord:8,name:'Stocking',              type:'Ornament',    qty:20, cost:6.25, price:80},
+  {id:'P009',ord:9,name:'Star',                  type:'Ornament',    qty:10, cost:3.3, price:50},
+  {id:'P010',ord:10,name:'Santa Hat',             type:'Ornament',    qty:30, cost:7, price:80},
+  {id:'P011',ord:11,name:'Snowflakes',            type:'Ornament',    qty:20, cost:1.2, price:50},
+  {id:'P012',ord:12,name:'Honey Bee Plushie',     type:'Plushie',     qty:5, cost:112.75, price:500},
+  {id:'P013',ord:13,name:'Octopus',               type:'Plushie',     qty:5, cost:60, price:400},
+  {id:'P014',ord:14,name:'Sling Bag',             type:'Bag',         qty:3, cost:464.46, price:1800},
+  {id:'P015',ord:15,name:'Windspinner',           type:'Deco',        qty:3, cost:58.6, price:300},
+  {id:'P016',ord:16,name:'Drawstring Pouch',      type:'Pouch',       qty:6, cost:54.6, price:300},
+  {id:'P017',ord:17,name:'Scrunchies',            type:'Accessories', qty:2, cost:51.25, price:150},
+  {id:'P018',ord:18,name:'Crib',                  type:'Deco',        qty:3, cost:93.4, price:650},
+  {id:'P019',ord:19,name:'Small Flower Bag',      type:'Bag',         qty:1, cost:464.46, price:1500},
 ];
 
 // =====================================================================
@@ -1060,27 +1099,245 @@ let S = {
 };
 
 // =====================================================================
-// STORAGE
+// STORAGE + LIVE SYNC
 // =====================================================================
-function save() {
+// ---- Cloud sync settings -------------------------------------------
+// Paste your Firebase Realtime Database URL between the quotes to turn on
+// live sync for EVERY phone that opens this page, e.g.
+//   const CLOUD_URL_DEFAULT = 'https://my-stall-default-rtdb.firebaseio.com';
+// (or leave it empty and paste it in the app: Settings -> Live Sync)
+const CLOUD_URL_DEFAULT  = '';
+const CLOUD_CODE_DEFAULT = 'church-stall-2026';   // change to something only you know
+
+const LS = {p:'cs2_products', b:'cs2_bills', s:'cs2_settings', sy:'cs2_synced', cfg:'cs2_cloud'};
+let CLOUD = {url:'', code:''};
+let synced = null;          // last copy of the data we know the cloud has
+let chain = Promise.resolve();
+let sse = null, retryT = null, pullT = null, syncState = 'local', lastSyncAt = 0;
+
+function loadCloudCfg() {
   try {
-    localStorage.setItem('cs_products', JSON.stringify(S.products));
-    localStorage.setItem('cs_bills',    JSON.stringify(S.bills));
-    localStorage.setItem('cs_settings', JSON.stringify(S.settings));
+    const c = JSON.parse(localStorage.getItem(LS.cfg) || 'null');
+    if (c && c.url) { CLOUD = {url:c.url, code:c.code || CLOUD_CODE_DEFAULT}; return; }
+  } catch(e) {}
+  CLOUD = {url:CLOUD_URL_DEFAULT, code:CLOUD_CODE_DEFAULT};
+}
+function cloudOn() { return !!CLOUD.url; }
+function cleanCode(c) { return String(c||'').replace(/[^A-Za-z0-9_-]/g,'') || CLOUD_CODE_DEFAULT; }
+function cloudBase() { return CLOUD.url.replace(/\/+$/,'') + '/stalls/' + cleanCode(CLOUD.code); }
+
+const clone = x => JSON.parse(JSON.stringify(x));
+function toArr(x) {
+  if (!x) return [];
+  if (Array.isArray(x)) return x.filter(v=>v!=null);
+  return Object.keys(x).sort((a,b)=>Number(a)-Number(b)).map(k=>x[k]);
+}
+function sortProds(list) { return list.sort((a,b)=>(a.ord||0)-(b.ord||0) || (a.id<b.id?-1:1)); }
+
+// the shape stored in the cloud: products/{id}, bills/{id}, settings
+function shapeOf(prods, bills, settings) {
+  const sh = {products:{}, bills:{}, settings:{...settings}};
+  prods.forEach(x=>{ sh.products[x.id] = clone(x); });
+  bills.forEach(x=>{ sh.bills[x.id]    = clone(x); });
+  return sh;
+}
+function localShape() { return shapeOf(S.products, S.bills, S.settings); }
+
+function normalizeCloud(raw) {
+  raw = raw || {};
+  const sh = {products:{}, bills:{}, settings:{stallCost:2500, billNo:1}};
+  Object.keys(raw.products||{}).forEach(id=>{
+    const p = raw.products[id];
+    if (!p || typeof p !== 'object') return;
+    sh.products[id] = {id, ord:Number(p.ord)||0, name:String(p.name||''), type:String(p.type||''),
+      qty:Math.max(0, Number(p.qty)||0), cost:Number(p.cost)||0, price:Number(p.price)||0};
+  });
+  Object.keys(raw.bills||{}).forEach(id=>{
+    const b = raw.bills[id];
+    if (!b || typeof b !== 'object') return;
+    sh.bills[id] = {...b, id, items: toArr(b.items)};
+  });
+  const st = raw.settings || {};
+  sh.settings = {stallCost: st.stallCost!=null ? Number(st.stallCost) : 2500,
+                 billNo:    st.billNo!=null    ? Number(st.billNo)    : 1};
+  return sh;
+}
+function adoptShape(sh) {
+  S.products = sortProds(Object.values(sh.products));
+  S.bills    = Object.values(sh.bills).sort((a,b)=>String(a.ts).localeCompare(String(b.ts)));
+  S.settings = {...sh.settings};
+}
+
+// figure out what changed locally compared to what the cloud last had
+function diff(cur, base) {
+  const u = {};
+  const cp = cur.products, bp = base.products||{};
+  for (const id in cp) {
+    const c = cp[id], b = bp[id];
+    if (!b) { u['products/'+id] = c; continue; }
+    ['name','type','cost','price'].forEach(k=>{ if (c[k] !== b[k]) u[`products/${id}/${k}`] = c[k]; });
+    // stock is sent as "+/- n" so two phones selling at once never overwrite each other
+    if (c.qty !== b.qty) u[`products/${id}/qty`] = {'.sv':{increment:c.qty-b.qty}};
+  }
+  for (const id in bp) if (!cp[id]) u['products/'+id] = null;
+  const cb = cur.bills, bb = base.bills||{};
+  for (const id in cb) if (!bb[id]) u['bills/'+id] = cb[id];
+  for (const id in bb) if (!cb[id]) u['bills/'+id] = null;
+  const cs = cur.settings, bs = base.settings||{};
+  if (cs.stallCost !== bs.stallCost) u['settings/stallCost'] = cs.stallCost;
+  if (cs.billNo !== bs.billNo) u['settings/billNo'] = {'.sv':{increment:cs.billNo-(bs.billNo||0)}};
+  return u;
+}
+function applyUpdates(sh, u) {
+  for (const path in u) {
+    const parts = path.split('/'); let v = u[path];
+    let o = sh;
+    for (let i=0;i<parts.length-1;i++) { if (!o[parts[i]] || typeof o[parts[i]]!=='object') o[parts[i]] = {}; o = o[parts[i]]; }
+    const last = parts[parts.length-1];
+    if (v === null) delete o[last];
+    else if (v && v['.sv']) o[last] = (Number(o[last])||0) + v['.sv'].increment;
+    else o[last] = clone(v);
+  }
+  return sh;
+}
+
+async function req(method, path, body) {
+  const ctl = new AbortController();
+  const t = setTimeout(()=>ctl.abort(), 12000);
+  try {
+    const r = await fetch(cloudBase()+path+'.json', {method, signal:ctl.signal, cache:'no-store',
+      body: body===undefined ? undefined : JSON.stringify(body)});
+    if (!r.ok) throw new Error('HTTP '+r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+
+function persistLocal() {
+  try {
+    localStorage.setItem(LS.p, JSON.stringify(S.products));
+    localStorage.setItem(LS.b, JSON.stringify(S.bills));
+    localStorage.setItem(LS.s, JSON.stringify(S.settings));
+    if (synced) localStorage.setItem(LS.sy, JSON.stringify(synced));
   } catch(e) { toast('Storage error!', 'e'); }
 }
 
-function load() {
+function save() {
+  persistLocal();
+  if (cloudOn()) { setChip('sync'); enqueue(pushNow); }
+}
+function enqueue(fn) { chain = chain.then(fn).catch(()=>{}); return chain; }
+
+async function pushNow() {
+  if (!cloudOn() || !synced) return;
+  const u = diff(localShape(), synced);
+  if (!Object.keys(u).length) { setChip('live'); return; }
   try {
-    const p = localStorage.getItem('cs_products');
-    const b = localStorage.getItem('cs_bills');
-    const s = localStorage.getItem('cs_settings');
-    S.products  = p ? JSON.parse(p) : DEFAULT_PRODUCTS.map(x=>({...x}));
-    S.bills     = b ? JSON.parse(b) : [];
-    S.settings  = s ? JSON.parse(s) : {stallCost:2500, billNo:1};
+    await req('PATCH', '', u);
+    applyUpdates(synced, u);
+    lastSyncAt = Date.now(); persistLocal(); setChip('live');
+  } catch(e) { setChip('offline'); scheduleRetry(); }
+}
+
+async function pullNow() {
+  if (!cloudOn()) return;
+  try {
+    const raw = await req('GET', '');
+    if (!raw || !raw.products) {
+      // empty database -> first phone to connect uploads its data (the sheet's products)
+      const seed = localShape();
+      await req('PUT', '', seed);
+      synced = clone(seed); lastSyncAt = Date.now(); persistLocal(); setChip('live');
+      return;
+    }
+    const C = normalizeCloud(raw);
+    const pending = synced ? diff(localShape(), synced) : {};   // edits made while offline
+    synced = clone(C);
+    const merged = applyUpdates(clone(C), pending);
+    const before = JSON.stringify([S.products, S.bills, S.settings]);
+    adoptShape(merged);
+    persistLocal();
+    if (before !== JSON.stringify([S.products, S.bills, S.settings])) refreshView();
+    lastSyncAt = Date.now();
+    if (Object.keys(pending).length) await pushNow(); else setChip('live');
+  } catch(e) { setChip('offline'); scheduleRetry(); }
+}
+
+function scheduleRetry() {
+  clearTimeout(retryT);
+  retryT = setTimeout(()=>enqueue(()=> synced ? pushThenPull() : pullNow()), 6000);
+}
+async function pushThenPull() { await pushNow(); await pullNow(); }
+
+function startStream() {
+  if (sse) { try{sse.close();}catch(e){} sse = null; }
+  if (!cloudOn() || !window.EventSource) return;
+  sse = new EventSource(cloudBase()+'.json');
+  const h = () => { clearTimeout(pullT); pullT = setTimeout(()=>enqueue(pullNow), 250); };
+  sse.addEventListener('put', h);
+  sse.addEventListener('patch', h);
+  sse.addEventListener('cancel', ()=>setChip('error'));
+  sse.onerror = () => { if (syncState!=='error') setChip('offline'); };
+}
+
+function startSync() {
+  if (!cloudOn()) { setChip('local'); return; }
+  setChip('sync');
+  enqueue(pullNow);
+  startStream();
+  setInterval(()=>{ if (!document.hidden && Date.now()-lastSyncAt > 20000) enqueue(pullNow); }, 10000);
+  const wake = () => {
+    if (document.hidden) return;
+    if (!sse || sse.readyState === 2) startStream();
+    enqueue(()=> synced ? pushThenPull() : pullNow());
+  };
+  document.addEventListener('visibilitychange', wake);
+  window.addEventListener('online', wake);
+  window.addEventListener('focus', wake);
+}
+
+function setChip(state) {
+  syncState = state;
+  const el = document.getElementById('sync-chip'); if (!el) return;
+  const txt = {local:'Local only', sync:'Syncing…', live:'Live', offline:'Offline', error:'Sync error'}[state];
+  el.className = state; el.innerHTML = '<i></i>' + txt;
+  if (S.view === 'settings') renderSettings();
+}
+function chipTap() {
+  if (!cloudOn()) { nav('settings'); return; }
+  setChip('sync'); enqueue(pushThenPull);
+}
+
+// re-draw whatever screen is open after data arrives from another phone
+function refreshView() {
+  S.cart = S.cart.filter(c=>{
+    const p = byId(c.pid); if (!p || p.qty<=0) return false;
+    if (c.qty > p.qty) c.qty = p.qty;
+    return true;
+  });
+  switch (S.view) {
+    case 'dashboard': renderDash(); break;
+    case 'billing':   renderBChips(); renderBProducts(); updateCartFAB();
+                      if (document.getElementById('cart-panel')?.classList.contains('open')) renderCartPanel(); break;
+    case 'inventory': renderInventory(); break;
+    case 'history':   renderHistory(); break;
+    case 'settings':  renderSettings(); break;
+  }
+}
+
+function load() {
+  loadCloudCfg();
+  const defaults = () => DEFAULT_PRODUCTS.map(x=>({...x}));
+  try {
+    const p = localStorage.getItem(LS.p);
+    const b = localStorage.getItem(LS.b);
+    const s = localStorage.getItem(LS.s);
+    S.products = p ? JSON.parse(p) : defaults();
+    S.bills    = b ? JSON.parse(b) : [];
+    S.settings = s ? JSON.parse(s) : {stallCost:2500, billNo:1};
+    const sy = localStorage.getItem(LS.sy);
+    synced = (sy && cloudOn()) ? JSON.parse(sy) : null;
   } catch(e) {
-    S.products = DEFAULT_PRODUCTS.map(x=>({...x}));
-    S.bills = []; S.settings = {stallCost:2500, billNo:1};
+    S.products = defaults(); S.bills = []; S.settings = {stallCost:2500, billNo:1}; synced = null;
   }
 }
 
@@ -1113,7 +1370,11 @@ function stats() {
   const sc = S.settings.stallCost || 2500;
   const profit = rev - matCost - sc;
   const curMatCost = S.products.reduce((s,p)=>s+(p.qty*p.cost),0);
-  return {rev, matCost, profit, gpay, cash, sold, sc, curMatCost};
+  const totalMat = matCost + curMatCost;          // all material ever bought (sold + still in stock)
+  const totalInvest = totalMat + sc;              // material + stall fee
+  const toBreakEven = totalInvest - rev;          // >0 = still to recover, <=0 = fully recovered
+  const recoverPct = totalInvest>0 ? Math.min(100, rev/totalInvest*100) : 0;
+  return {rev, matCost, profit, gpay, cash, sold, sc, curMatCost, totalMat, totalInvest, toBreakEven, recoverPct};
 }
 
 // =====================================================================
@@ -1179,7 +1440,7 @@ function renderDash() {
   document.getElementById('view-dashboard').innerHTML = `
     <div class="welcome-banner">
       <h2>Church Stall 2026 🎄</h2>
-      <p>Handmade Crochet · Live Tracker</p>
+      <p>Handmade Crochet · Merry Christmas! 🎁</p>
     </div>
     
     <div class="profit-card">
@@ -1214,9 +1475,12 @@ function renderDash() {
     <div class="card mb4">
       <div class="bdi"><span class="bdi-nm">Total Stall Booking Cost</span><span style="color:var(--r)">${rs(st.sc)}</span></div>
       <div class="bdi"><span class="bdi-nm">Material Cost (items sold)</span><span style="color:var(--r)">${rd(st.matCost)}</span></div>
-      <div class="bdi"><span class="bdi-nm">Current Inventory Value</span><span>${rd(st.curMatCost)}</span></div>
+      <div class="bdi"><span class="bdi-nm">Current Inventory Value (at cost)</span><span>${rd(st.curMatCost)}</span></div>
+      <div class="bdi"><span class="bdi-nm">Unsold Stock Selling Value</span><span style="color:var(--e)">${rs(S.products.reduce((a,p)=>a+p.qty*p.price,0))}</span></div>
       <div class="bdi"><span class="bdi-nm">Total Items in Stock</span><span>${totalItems}</span></div>
-      <div class="bdi" style="border:none;padding-top:8px"><span class="bdi-nm" style="font-weight:700">Products Listed</span><span style="font-weight:700">${S.products.length}</span></div>
+      <div class="bdi"><span class="bdi-nm">Products Listed</span><span>${S.products.length}</span></div>
+      <div class="bdi"><span class="bdi-nm" style="font-weight:700">Total Investment (all material + stall)</span><span style="font-weight:700">${rd(st.totalInvest)}</span></div>
+      <div class="bdi" style="border:none;padding-top:8px"><span class="bdi-nm" style="font-weight:800">${st.toBreakEven<=0?'✅ All costs recovered — extra profit':'Still to recover (all costs)'}</span><span style="font-weight:800;color:${st.toBreakEven<=0?'var(--e)':'var(--r)'}">${rd(Math.abs(st.toBreakEven))}</span></div>
     </div>
     
     ${S.bills.length>0 ? `
@@ -1419,7 +1683,7 @@ function doBill() {
 function showBillSuccess(bill) {
   openModal('Sale Complete!',`
     <div class="succ">
-      <div class="succ-icon">✅</div>
+      <div class="succ-icon">🎁</div>
       <div class="succ-title">Sale Complete!</div>
       <div class="succ-bill">Bill #${bill.no} · ${fdate(bill.ts)}</div>
       <div class="succ-amt">${rd(bill.total)}</div>
@@ -1452,13 +1716,15 @@ function renderInventory() {
       <div class="iinfo">
         <div class="iname">${p.name}</div>
         <div class="imeta"><span class="ibadge">${p.type}</span>&nbsp; Cost: ${rd(p.cost)} · Sell: ${rs(p.price)}</div>
+        <div class="imeta" style="margin-top:3px;color:var(--tm)">Profit ${rd(p.price-p.cost)} · ${p.price>0?((p.price-p.cost)/p.price*100).toFixed(0):'0'}% margin</div>
+        <div class="imeta" style="margin-top:2px;color:var(--tm)">Stock: ${rs(p.qty*p.cost)} cost → ${rs(p.qty*p.price)}</div>
       </div>
       <div class="iactions">
         <div class="stk-num ${sc}">${p.qty}</div>
         <button class="btn btn-xs bg2" onclick="showQR('${p.id}')" title="QR Code" style="padding:5px 8px">
           <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2"><rect x="3" y="3" width="5" height="5"/><rect x="16" y="3" width="5" height="5"/><rect x="3" y="16" width="5" height="5"/><path d="M21 16h-3v3M21 21h-1M18 13h3M13 3v3M16 13h-3v3M13 16v3M13 21h3"/></svg>
         </button>
-        <button class="btn btn-xs" style="background:var(--vbg);color:var(--vl);border:1px solid rgba(139,92,246,0.3)" onclick="openEditProd('${p.id}')">Edit</button>
+        <button class="btn btn-xs" style="background:var(--vbg);color:var(--vl);border:1px solid rgba(192,40,63,0.3)" onclick="openEditProd('${p.id}')">Edit</button>
         <button class="btn btn-xs br" onclick="confirmDel('${p.id}')">Del</button>
       </div>
     </div>`;
@@ -1510,7 +1776,7 @@ function saveProd() {
     if(p){p.name=name;p.type=type;p.qty=qty;p.cost=cost;p.price=price;}
     toast('Product updated!','s');
   } else {
-    S.products.push({id:uid(),name,type,qty,cost,price});
+    S.products.push({id:uid(),ord:Date.now(),name,type,qty,cost,price});
     toast('Product added!','s');
   }
   save(); closeModal(); renderInventory();
@@ -1654,6 +1920,16 @@ function renderSettings() {
     </div>
     
     <div class="ssec">
+      <div class="ssec-title">Live Sync (all phones)</div>
+      <div class="sitem" onclick="openSyncSetup()">
+        <div><div class="sitem-label">${cloudOn()?'Connected to cloud database':'Not connected'}</div>
+        <div class="sitem-sub">${cloudOn()?({sync:'Syncing…',live:'Live · changes appear on every phone instantly',offline:'Offline · changes will upload when back online',error:'Error · check the database URL / rules'}[syncState]||''):'Tap to connect so all phones stay in sync'}</div></div>
+        <span class="sitem-act">${cloudOn()?'Change →':'Set up →'}</span>
+      </div>
+      ${cloudOn()?`<div class="sitem" onclick="chipTap()"><div class="sitem-label">Sync now</div><span class="sitem-act">Refresh →</span></div>`:''}
+    </div>
+
+    <div class="ssec">
       <div class="ssec-title">Data Management</div>
       <div class="sitem" onclick="exportCSV()"><div class="sitem-label">Export Sales History (CSV)</div><span class="sitem-act">Export →</span></div>
       <div class="sitem" onclick="doBackup()"><div class="sitem-label">Backup All Data (JSON)</div><span class="sitem-act">Backup →</span></div>
@@ -1681,10 +1957,39 @@ function renderSettings() {
     </div>
     
     <div class="text-center" style="padding:20px 0;color:var(--td);font-size:12px">
-      🧶 Crochet Stall App v1.0<br>All data stored locally in your browser
+      🧶 Crochet Stall App v2.0<br>${cloudOn()?'Synced live across all connected phones':'All data stored locally in this browser'}
     </div>
     <input type="file" id="restore-input" accept=".json" style="display:none" onchange="handleRestore(event)">
   `;
+}
+function openSyncSetup() {
+  openModal('☁️ Live Sync',`
+    <div class="fg"><label class="fl">Database URL</label>
+      <input class="fi" id="cl-url" placeholder="https://your-project-default-rtdb.firebaseio.com" value="${CLOUD.url}" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <div class="fhint">Firebase Realtime Database URL. Use the same URL and code on every phone.</div>
+    </div>
+    <div class="fg"><label class="fl">Stall code</label>
+      <input class="fi" id="cl-code" value="${cleanCode(CLOUD.code)}" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <div class="fhint">Acts like a password. Only phones with this code can see your data.</div>
+    </div>
+    <div class="fhint">If the database already has data, this phone will load it. If it is empty, this phone uploads its data.</div>
+  `,[{text:'Cancel',cls:'bg2',fn:'closeModal()'},
+     ...(CLOUD.url?[{text:'Disconnect',cls:'br',fn:'disconnectSync()'}]:[]),
+     {text:'Connect',cls:'bp',fn:'saveSyncSetup()'}]);
+}
+function saveSyncSetup() {
+  let url=(document.getElementById('cl-url')?.value||'').trim().replace(/\/+$/,'');
+  const code=cleanCode(document.getElementById('cl-code')?.value);
+  if(!/^https:\/\/[^\s]+$/.test(url)){toast('Enter the full https:// database URL','e');return;}
+  try{
+    localStorage.setItem(LS.cfg,JSON.stringify({url,code}));
+    localStorage.removeItem(LS.sy);
+  }catch(e){toast('Could not save','e');return;}
+  location.reload();
+}
+function disconnectSync() {
+  try{ localStorage.removeItem(LS.cfg); localStorage.removeItem(LS.sy); }catch(e){}
+  location.reload();
 }
 function editStallCost() {
   openModal('✏️ Stall Cost',`
@@ -1824,11 +2129,28 @@ function toast(msg, type='i') {
 }
 
 // =====================================================================
+// CHRISTMAS DECOR
+// =====================================================================
+function xmasInit() {
+  const lights=document.getElementById('lights');
+  const cols=['#FF4D6A','#FFC93C','#4ADE80','#5AA9FF'];
+  if(lights) for(let i=0;i<16;i++){
+    const b=document.createElement('span');
+    b.className='bulb';
+    b.style.color=cols[i%cols.length];
+    b.style.animationDelay=(i%4*0.45)+'s';
+    lights.appendChild(b);
+  }
+}
+
+// =====================================================================
 // INIT
 // =====================================================================
 function init() {
   load();
+  xmasInit();
   nav('dashboard');
+  startSync();
   if(S.bills.length===0) setTimeout(()=>toast('Welcome! Tap Billing to start 🎄','i'),600);
 }
 
